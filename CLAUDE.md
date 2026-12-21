@@ -37,7 +37,7 @@ Loader -> Summarizer -> Cache -> Analyzer -> Renderer
 - **Providers** (`providers/`) -- `LLMProvider` ABC with concrete `claude`, `openai`, `gemini` implementations. Provider failures normalize to `ProviderAuthError` (don't retry) or `ProviderTransportError` (retryable).
 - **Analyzer** (`analyzer.py`) -- builds the prompt from `PROMPT_TEMPLATE`, calls the provider, parses + validates JSON against `PorticoJSON`, and retries up to `max_retries` times on `JSONDecodeError`/`ValidationError`. Final failure raises `F4MalformedJSON`.
 - **Schema** (`schema.py`) -- `PorticoJSON` is the single LLM contract. The reasoning-first fields (`input_type`, `type_rationale`, `decomposition_strategy`, `scratch_outline`, `mece_check`) come **before** the output fields by design -- they reduce format tax and improve label quality. Don't reorder them.
-- **Renderer** (`render/`) -- pure JSON-to-string. `render/__init__.py` is the entry point; `styles/default.py` is the only style implemented; `apex.py` generates the optional ornamental finial; `color.py` handles ANSI. Renderer never touches the LLM.
+- **Renderer** (`render/`) -- pure JSON-to-string. `render/__init__.py` is the entry point; `styles/default.py` is the only style implemented; `apex.py` generates the optional ornamental finial. Renderer never touches the LLM.
 
 The CLI (`cli.py`) is the only place that wires stages together and translates exceptions to **exit codes** per the failure taxonomy:
 
